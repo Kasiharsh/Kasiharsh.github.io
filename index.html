@@ -3,165 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio-Naila Kasih Arshanti</title>
+    <title>My Portfolio - Naila Kasih Arshanti</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="global.css">
 </head>
 
-<body class="font-zelda">
-    <!-- Navbar (Modul 3 & 6) -->
+<body class="font-zelda text-white overflow-x-hidden">
+    <!-- Navbar -->
     <header class="z-[60] sticky top-0">
-        <!-- Langkah 2.1: Padding Responsif px-6 md:px-16 lg:px-[90px] -->
-        <nav class="relative z-[60] flex items-center justify-between backdrop-filter backdrop-blur-md bg-opacity-40 px-6 md:px-16 lg:px-[90px] h-[90px]">
-            <!-- Area Kiri (Logo & Menu) -->
-            <!-- Langkah 2.2: Gap gap-15 & Logo h-12 lg:h-14 -->
-            <div class="flex flex-row items-center gap-15">
-                <img class="h-12 lg:h-14 w-auto" src="images/navbar/navbar-logo.svg" alt="Home"/>
-
-                <!-- Langkah 2.3: text-[2vw] & menu desktop -->
-                <ul class="hidden lg:flex lg:flex-row gap-[64px] text-white text-[2vw]">
-                    <a class="hover:underline hover:text-[#F3B641]" href="#hero">Home</a>
-                    <a class="hover:underline hover:text-[#F3B641]" href="#aboutme">About Me</a>
-                    <a class="hover:underline hover:text-[#F3B641]" href="#myskills">My Skills</a>
-                    <a class="hover:underline hover:text-[#F3B641]" href="#experience">My Experience</a>
-                </ul>
+        <nav class="site-nav relative z-[60] flex lg:grid lg:grid-cols-3 items-center justify-between px-5 md:px-10 lg:px-[72px] h-[74px] lg:h-[82px]">
+            <!-- Kiri: Logo -->
+            <div class="flex items-center justify-start">
+                <a href="#hero" class="shrink-0">
+                    <img class="h-10 lg:h-11 w-auto" src="images/navbar/navbar-logo.svg" alt="Home"/>
+                </a>
             </div>
 
-            <!-- Area Kanan (Sosmed & Hamburger) -->
-            <div class="flex flex-row items-center gap-3">
-                <!-- lg screen (Koreksi typo class items-center) -->
-                <div class="hidden lg:flex lg:flex-row items-center gap-[15px]">
-                    <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-70" href="https://x.com/HMSI_ITS" target="_blank">
-                        <img class="w-11" src="images/navbar/x-logo.svg" alt="X" />
+            <!-- Tengah: Menu Desktop -->
+            <ul class="hidden lg:flex lg:flex-row items-center justify-center gap-6 xl:gap-10 text-white text-[20px] md:text-[22px] xl:text-[24px] tracking-wide whitespace-nowrap">
+                <li><a class="hover:underline hover:text-[#F3B641] transition duration-200" href="#hero">Home</a></li>
+                <li><a class="hover:underline hover:text-[#F3B641] transition duration-200" href="#aboutme">About Me</a></li>
+                <li><a class="hover:underline hover:text-[#F3B641] transition duration-200" href="#myskills">Experience</a></li>
+                <li><a class="hover:underline hover:text-[#F3B641] transition duration-200" href="#experience">Documentation</a></li>
+            </ul>
+
+            <!-- Kanan: Sosmed & Hamburger -->
+            <div class="flex flex-row items-center justify-end gap-3">
+                <div class="hidden lg:flex lg:flex-row items-center gap-2.5">
+                    <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-75" href="https://x.com/HMSI_ITS" target="_blank">
+                        <img class="w-7 h-7 lg:w-8 lg:h-8" src="images/navbar/x-logo.svg" alt="X" />
                     </a>
-                    <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-70" href="https://www.tiktok.com/@hmsi_its" target="_blank">
-                        <img class="w-11" src="images/navbar/tiktok-logo.svg" alt="TikTok" />
+                    <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-75" href="https://www.tiktok.com/@hmsi_its" target="_blank">
+                        <img class="w-7 h-7 lg:w-8 lg:h-8" src="images/navbar/tiktok-logo.svg" alt="TikTok" />
                     </a>
-                    <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-70" href="https://www.instagram.com/hmsi_its" target="_blank">
-                        <img class="w-11" src="images/navbar/ig-logo.svg" alt="Instagram" />
+                    <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-75" href="https://www.instagram.com/hmsi_its" target="_blank">
+                        <img class="w-7 h-7 lg:w-8 lg:h-8" src="images/navbar/ig-logo.svg" alt="Instagram" />
                     </a>
-                    <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-70" href="https://youtube.com/@layarHMSI" target="_blank">
-                        <img class="w-11" src="images/navbar/yt-logo.svg" alt="Youtube" />
+                    <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-75" href="https://youtube.com/@layarHMSI" target="_blank">
+                        <img class="w-7 h-7 lg:w-8 lg:h-8" src="images/navbar/yt-logo.svg" alt="Youtube" />
                     </a>
                 </div>
 
-                <!-- sm screen (Langkah 2.5: ID dikoreksi jadi hamburgerBtn) -->
-                <button id="hamburgerBtn" class="flex lg:hidden items-center justify-center w-[48px] h-[48px] bg-[#4C1C0E] rounded-lg z-[60]">
-                    <img id="iconHamburger" src="images/navbar/menu.svg" alt="hamburger" class="h-[38.97px] w-[38.97px]"/>
-                    <img id="iconClose" src="images/navbar/exit.svg" alt="hamburgerClose" class="h-[38.97px] w-[38.97px] hidden"/>
+                <!-- Mobile Hamburger -->
+                <button id="hamburgerBtn" class="flex lg:hidden items-center justify-center w-10 h-10 bg-[#4C1C0E] rounded-lg z-[60]">
+                    <img id="iconHamburger" src="images/navbar/menu.svg" alt="hamburger" class="h-6 w-6"/>
+                    <img id="iconClose" src="images/navbar/exit.svg" alt="hamburgerClose" class="h-6 w-6 hidden"/>
                 </button>
             </div>
         </nav>
 
-        <!-- sm screen sidebar (Langkah 2.6) -->
-        <div id="mobileMenu" class="lg:hidden backdrop-filter backdrop-blur-md bg-opacity-40 fixed inset-0 translate-x-full z-[50] transition-transform duration-250 ease-in-out">
-            <div class="h-[90px] flex items-center px-6"></div>
-            <!-- nav texts -->
-            <ul class="flex flex-col items-center text-center py-6 text-white text-[2rem]">
-                <li class="w-full py-4">
+        <!-- Mobile Sidebar -->
+        <div id="mobileMenu" class="lg:hidden bg-[#090d1a]/90 backdrop-blur-md fixed inset-0 translate-x-full z-[50] transition-transform duration-250 ease-in-out">
+            <div class="h-[74px] flex items-center px-5"></div>
+            <ul class="flex flex-col items-center text-center py-6 text-white text-[2rem] gap-2">
+                <li class="w-full py-3">
                     <a class="hover:underline hover:text-[#F3B641]" href="#hero">Home</a>
                 </li>
-                <li class="w-full py-4">
+                <li class="w-full py-3">
                     <a class="hover:underline hover:text-[#F3B641]" href="#aboutme">About Me</a>
                 </li>
-                <li class="w-full py-4">
-                    <a class="hover:underline hover:text-[#F3B641]" href="#myskills">My Skills</a>
+                <li class="w-full py-3">
+                    <a class="hover:underline hover:text-[#F3B641]" href="#myskills">Experience</a>
                 </li>
-                <li class="w-full py-4">
-                    <a class="hover:underline hover:text-[#F3B641]" href="#experience">My Experience</a>
+                <li class="w-full py-3">
+                    <a class="hover:underline hover:text-[#F3B641]" href="#experience">Documentation</a>
                 </li>
             </ul>
 
-            <!-- icons -->
-            <div class="flex flex-row items-center justify-center gap-4">
-                <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-70" href="https://x.com/HMSI_ITS" target="_blank">
-                    <img class="w-11 text-[#C07E4E]" src="images/navbar/x-logo.svg" alt="X" />
+            <div class="flex flex-row items-center justify-center gap-4 mt-2">
+                <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-75" href="https://x.com/HMSI_ITS" target="_blank">
+                    <img class="w-8 h-8" src="images/navbar/x-logo.svg" alt="X" />
                 </a>
-                <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-70" href="https://www.tiktok.com/@hmsi_its" target="_blank">
-                    <img class="w-11" src="images/navbar/tiktok-logo.svg" alt="TikTok" />
+                <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-75" href="https://www.tiktok.com/@hmsi_its" target="_blank">
+                    <img class="w-8 h-8" src="images/navbar/tiktok-logo.svg" alt="TikTok" />
                 </a>
-                <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-70" href="https://www.instagram.com/hmsi_its" target="_blank">
-                    <img class="w-11" src="images/navbar/ig-logo.svg" alt="Instagram" />
+                <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-75" href="https://www.instagram.com/hmsi_its" target="_blank">
+                    <img class="w-8 h-8" src="images/navbar/ig-logo.svg" alt="Instagram" />
                 </a>
-                <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-70" href="https://youtube.com/@layarHMSI" target="_blank">
-                    <img class="w-11" src="images/navbar/yt-logo.svg" alt="Youtube" />
+                <a class="transition duration-200 ease-in-out hover:grayscale hover:opacity-75" href="https://youtube.com/@layarHMSI" target="_blank">
+                    <img class="w-8 h-8" src="images/navbar/yt-logo.svg" alt="Youtube" />
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Subbab 2.2: Menghubungkan JS tepat setelah </header> -->
     <script src="js/mobileNav.js"></script>
 
     <main class="relative">
         <!-- Background image -->
-        <div class="fixed inset-0 -z-20 bg-cover bg-no-repeat bg-center bg-[url('images/fotoku/NOCTURNA-ENCLAVE.png')] items-center justify-center"></div>
-        
+        <div class="fixed inset-0 -z-20 bg-cover bg-no-repeat bg-center bg-[url('images/fotoku/NOCTURNA-ENCLAVE.png')]"></div>
+
         <!-- Dark Overlay -->
         <div id="bg-overlay" class="fixed inset-0 -z-10 bg-black opacity-0 pointer-events-none"></div>
 
         <!-- Section 1 - Hero -->
-        <section id="hero" class="w-full flex flex-col pt-[166px] md:pt-[270.5px] justify-center items-center gap-4">
-            <div class="flex flex-col w-full h-full items-center justify-center">
-                <h1 class="uppercase text-[4rem] md:text-[6rem] lg:text-[8rem] text-white text-center [-webkit-text-stroke:1px_#7A3D21] lg:[-webkit-text-stroke:2px_#7A3D21] text-shadow-[0_5px_0_#7A3D21] lg:text-shadow-[0_10px_0_#7A3D21] leading-none">
+        <section id="hero" class="w-full flex flex-col pt-32 md:pt-44 lg:pt-48 justify-center items-center gap-5 px-4">
+            <div class="flex flex-col w-full items-center justify-center">
+                <h1 class="uppercase text-[3rem] sm:text-[4.25rem] md:text-[5.5rem] lg:text-[6.75rem] text-white text-center [-webkit-text-stroke:1px_#7A3D21] lg:[-webkit-text-stroke:2px_#7A3D21] text-shadow-[0_5px_0_#7A3D21] lg:text-shadow-[0_8px_0_#7A3D21] leading-none">
                     My Portfolio
                 </h1>
             </div>
-            <div class="flex min-w-[338px] lg:w-[700.39px] aspect-[341/43] lg:aspect[701/63] items-center justify-center bg-[url(images/Hero/paper-scroll-hero-mobile.svg)] lg:bg-[url(/images/hero/paper-scroll-hero-desktop.svg)]; bg-center bg-cover lg:bg-contain bg-no-repeat pb-1.5">
-                <p class="text-[#7A3D21] text-[1.7rem] md:text-[2rem] lg:text-[2rem] font-times font-bold">Naila Kasih Arshanti</p>
+
+            <div class="flex max-w-[300px] sm:max-w-[340px] lg:w-[460px] w-full aspect-[341/43] lg:h-[58px] items-center justify-center bg-[url(images/Hero/paper-scroll-hero-mobile.svg)] lg:bg-[url(images/Hero/paper-scroll-hero-desktop.svg)] bg-center bg-cover lg:bg-contain bg-no-repeat px-6">
+                <p class="text-[#7A3D21] text-[1.05rem] sm:text-[1.2rem] lg:text-[1.35rem] font-times font-bold tracking-wide whitespace-nowrap">
+                    Naila Kasih Arshanti
+                </p>
             </div>
-            <div class="flex w-full justify-center items-center transition-all duration-100 hover:brightness-90">
-                <a href="#aboutme" class="px-[51px] py-[4px] md:px-[119.5px] md:py-[8px] bg-[linear-gradient(to_bottom,#F36F41_0%,#F39241_50%,#F36F41_50%,#F39241_100%)] rounded-[8px] border-[#F3B641] border-[1px] outline-[#592918] outline-[1px] drop-shadow-[0_8px_0_#592918]">
-                    <p class="uppercase text-white text-[1.3rem] md:text-[1.75rem] md:leading-none">EXPLORE MORE</p>
+
+            <div class="flex w-full justify-center items-center transition-all duration-100 hover:brightness-90 mt-1">
+                <a href="#aboutme" class="px-9 py-2 md:px-16 md:py-2.5 bg-[linear-gradient(to_bottom,#F36F41_0%,#F39241_50%,#F36F41_50%,#F39241_100%)] rounded-[8px] border-[#F3B641] border-[1px] outline-[#592918] outline-[1px] drop-shadow-[0_6px_0_#592918]">
+                    <p class="uppercase text-white text-[1rem] md:text-[1.25rem] leading-none">EXPLORE MORE</p>
                 </a>
             </div>
         </section>
 
         <!-- Section 2 - About Me -->
-        <section id="aboutme" class="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-24 px-6 md:px-16 lg:px-[90px] mt-[100px] lg:mt-60">
-    
-        <!-- Teks About Me (Di sebelah kiri) -->
-        <div class="flex flex-col gap-6 max-w-[650px] text-left">
-            <h1 class="uppercase text-[3.5rem] md:text-[4.5rem] lg:text-[6rem] text-white [-webkit-text-stroke:1px_#7A3D21] lg:[-webkit-text-stroke:2px_#7A3D21] text-shadow-[0_5px_0_#7A3D21] lg:text-shadow-[0_10px_0_#7A3D21] leading-none">
-                ABOUT ME
-            </h1>
-
-            <p class="font-times text-white text-[1.125rem] md:text-[1.35rem] lg:text-[1.5rem] leading-relaxed text-justify">
-                HAII SEMUANYA!! Saya Naila Kasih Arshanti, seorang siswa kelas 10 di SMAN 15 Surabaya yang memiliki ketertarikan tinggi terhadap dunia teknologi, kepemimpinan, dan komunikasi visual. Saya percaya bahwa kombinasi antara pemahaman teknis dan kemampuan komunikasi yang baik dapat menciptakan dampak yang positif.
-            </p>
-        </div>
-
-        <!-- Frame Foto (Di sebelah kanan) -->
-        <div class="shrink-0">
-            <div class="relative w-[240px] md:w-[280px] lg:w-[340px] aspect-[700/1040]">
-                <img src="images/fotoku/Kasih.png" alt="myPicture" class="absolute inset-0 w-full h-full z-10 pointer-events-none" />
-            </div>
-        </div>
-
-        </section>
-
-        <!-- Section 3 - My Skills -->
-        <section id="myskills" class="flex justify-center mt-100">
-            <div class="flex flex-col text-center gap-4">
-                <h1 class="text-[3.5rem] md:text-[4.5rem] lg:text-[6rem] text-white [-webkit-text-stroke:1px_#7A3D21] lg:[-webkit-text-stroke:2px_#7A3D21] text-shadow-[0_5px_0_#7A3D21] lg:text-shadow-[0_10px_0_#7A3D21] leading-none">
-                    MY SKILLS
+        <section id="aboutme" class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-14 px-6 md:px-12 lg:px-16 mt-28 lg:mt-40">
+            <div class="flex flex-col gap-4 max-w-[580px] text-left">
+                <h1 class="uppercase text-[2.25rem] md:text-[3rem] lg:text-[3.75rem] text-white [-webkit-text-stroke:1px_#7A3D21] lg:[-webkit-text-stroke:2px_#7A3D21] text-shadow-[0_5px_0_#7A3D21] lg:text-shadow-[0_8px_0_#7A3D21] leading-none">
+                    ABOUT ME
                 </h1>
 
-                <div class="relative">
-                    <img src="images/My Skills/wood plank.svg" alt="Papan kayu" class="hidden md:block lg:w-[769.08px] md:w-[500.17px]">
-                    <img src="images/My Skills/wood plank - mobile.svg" alt="Papan kayu" class="block md:hidden w-[25rem]">
+                <p class="font-times text-white text-[1rem] md:text-[1.125rem] lg:text-[1.25rem] leading-relaxed text-justify">
+                    HAII SEMUANYA!! Saya Naila Kasih Arshanti, seorang siswa kelas 10 di SMAN 15 Surabaya yang memiliki ketertarikan tinggi terhadap dunia teknologi, kepemimpinan, dan komunikasi visual. Saya percaya bahwa kombinasi antara pemahaman teknis dan kemampuan komunikasi yang baik dapat menciptakan dampak yang positif.
+                </p>
+            </div>
 
-                    <div class="absolute inset-0 flex flex-col text-left px-15 pt-10 gap-1 text-[#592918]">
-                        <h1 class="text-[2.75rem] md:text-[2.5rem] lg:text-[3.75rem]">Aku tertarik belajar Codings</h1>
-                        <ul class="font-times list-disc ml-8 text-[1rem] md:text-[1.5rem] lg:text-[2rem]">
-                            <li>Aku suka Kimia</li>
-                            <li>Aku suka Sosiologi</li>
-                            <li>Aku suka Fisika</li>
+            <div class="shrink-0">
+                <div class="relative w-[220px] md:w-[260px] lg:w-[300px] aspect-[700/1040]">
+                    <img src="images/fotoku/Kasih.png" alt="myPicture" class="w-full h-full object-cover rounded-lg z-10" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 - Experience -->
+        <section id="myskills" class="max-w-5xl mx-auto flex justify-center px-4 md:px-10 mt-28 lg:mt-40">
+            <div class="flex flex-col items-center text-center gap-5 w-full">
+                <h1 class="uppercase text-[2.25rem] md:text-[3rem] lg:text-[3.75rem] text-white [-webkit-text-stroke:1px_#7A3D21] lg:[-webkit-text-stroke:2px_#7A3D21] text-shadow-[0_5px_0_#7A3D21] lg:text-shadow-[0_8px_0_#7A3D21] leading-none">
+                    MY EXPERIENCE
+                </h1>
+
+                <div class="relative w-full max-w-[330px] md:max-w-[540px] lg:max-w-[650px]">
+                    <img src="images/My Skills/wood plank.svg" alt="Papan kayu" class="hidden md:block w-full h-auto">
+                    <img src="images/My Skills/wood plank - mobile.svg" alt="Papan kayu" class="block md:hidden w-full h-auto">
+
+                    <div class="absolute inset-0 flex flex-col justify-between items-center px-4 pt-5 pb-6 md:px-7 md:pt-7 md:pb-8 lg:px-9 lg:pt-9 lg:pb-10 text-[#592918]">
+                        <ul class="font-times list-none space-y-1.5 md:space-y-2 text-[12.5px] sm:text-[13.5px] md:text-[16px] lg:text-[18.5px] leading-snug w-full">
+                            <li class="flex items-center justify-center gap-2 md:whitespace-nowrap">
+                                <svg class="w-3 h-3 md:w-3.5 md:h-3.5 shrink-0 text-[#7A3D21]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1.5 13.5 8 8 14.5 2.5 8 8 1.5Z" />
+                                </svg>
+                                <span>Mengikuti pelatihan dan workshop teknologi di ITS.</span>
+                            </li>
+                            <li class="flex items-center justify-center gap-2 md:whitespace-nowrap">
+                                <svg class="w-3 h-3 md:w-3.5 md:h-3.5 shrink-0 text-[#7A3D21]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1.5 13.5 8 8 14.5 2.5 8 8 1.5Z" />
+                                </svg>
+                                <span>Mempelajari pemrograman dan pengembangan website.</span>
+                            </li>
+                            <li class="flex items-center justify-center gap-2 md:whitespace-nowrap">
+                                <svg class="w-3 h-3 md:w-3.5 md:h-3.5 shrink-0 text-[#7A3D21]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1.5 13.5 8 8 14.5 2.5 8 8 1.5Z" />
+                                </svg>
+                                <span>Mengeksplorasi HTML, CSS, dan JavaScript.</span>
+                            </li>
+                            <li class="flex items-center justify-center gap-2 md:whitespace-nowrap">
+                                <svg class="w-3 h-3 md:w-3.5 md:h-3.5 shrink-0 text-[#7A3D21]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1.5 13.5 8 8 14.5 2.5 8 8 1.5Z" />
+                                </svg>
+                                <span>Pernah membuka jasa editing video.</span>
+                            </li>
+                            <li class="flex items-center justify-center gap-2 md:whitespace-nowrap">
+                                <svg class="w-3 h-3 md:w-3.5 md:h-3.5 shrink-0 text-[#7A3D21]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1.5 13.5 8 8 14.5 2.5 8 8 1.5Z" />
+                                </svg>
+                                <span>Memiliki keterampilan dalam mengedit video.</span>
+                            </li>
                         </ul>
 
-                        <div class="flex w-full justify-center items-center transition-all duration-100">
-                            <a class="absolute bottom-[40px] md:bottom-[25px] lg:bottom-[50px] px-8 pt-[8px] rounded-[8px] bg-[linear-gradient(to_bottom,#F36F41_0%,#F39241_50%,#F36F41_50%,#F39241_100%)] border-[1px] border-[#F3B641] outline-[1px] outline-[#592918] drop-shadow-[0_5px_0_#592918] hover:brightness-90" href="#experience">
-                                <p class="text-white text-[2rem] md:text-[1.5rem] lg:text-[2.5rem] leading-none">My Experience</p>
+                        <div class="flex w-full justify-center items-center mt-8 md:mt-10 lg:mt-12">
+                            <a class="px-6 py-2 md:px-8 md:py-2.5 rounded-[8px] bg-[linear-gradient(to_bottom,#F36F41_0%,#F39241_50%,#F36F41_50%,#F39241_100%)] border-[1px] border-[#F3B641] outline-[1px] outline-[#592918] drop-shadow-[0_5px_0_#592918] hover:brightness-90 transition" href="#experience">
+                                <p class="text-white text-[1rem] md:text-[1.2rem] lg:text-[1.3rem] leading-none">Documentation</p>
                             </a>
                         </div>
                     </div>
@@ -169,41 +191,70 @@
             </div>
         </section>
 
-        <!-- Section 4 - My Experience -->
-        <section id="experience" class="mt-100 mb-50">
-            <div class="flex flex-col gap-[1rem] items-center">
-                <h1 class="text-[3.5rem] md:text-[4.5rem] lg:text-[6rem] text-white [-webkit-text-stroke:1px_#7A3D21] lg:[-webkit-text-stroke:2px_#7A3D21] text-shadow-[0_5px_0_#7A3D21] lg:text-shadow-[0_5px_0_#7A3D21] text-center">
-                    MY EXPERIENCE
+        <!-- Section 4 - Documentation -->
+        <section id="experience" class="max-w-5xl mx-auto px-6 md:px-12 lg:px-16 mt-28 lg:mt-40 mb-24 lg:mb-32">
+            <div class="flex flex-col gap-6 lg:gap-8 items-center">
+                <h1 class="uppercase text-[2.25rem] md:text-[3rem] lg:text-[3.75rem] text-white [-webkit-text-stroke:1px_#7A3D21] lg:[-webkit-text-stroke:2px_#7A3D21] text-shadow-[0_5px_0_#7A3D21] lg:text-shadow-[0_8px_0_#7A3D21] text-center leading-none">
+                    DOCUMENTATION
                 </h1>
 
-                <div class="flex flex-col md:flex-row lg:flex-row gap-[1rem]">
-                    <img class="w-[600px]" src="images/fotoku/foto1.png" alt="Deskripsi foto 1">
-                    <img class="w-[600px]" src="images/fotoku/foto2.png" alt="Deskripsi foto 2">
-                </div>
-
-                <div class="flex flex-col md:flex-row lg:flex-row gap-[1rem]">
-                    <img class="w-[600px]" src="images/fotoku/foto3.png" alt="Deskripsi foto 3">
-                    <img class="w-[600px]" src="images/fotoku/foto4.png" alt="Deskripsi foto 4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 w-full">
+                    <div class="aspect-video w-full overflow-hidden rounded-xl">
+                        <img class="w-full h-full object-cover" src="images/fotoku/foto1.jpeg" alt="Deskripsi foto 1">
+                    </div>
+                    <div class="aspect-video w-full overflow-hidden rounded-xl">
+                        <img class="w-full h-full object-cover" src="images/fotoku/foto2.jpeg" alt="Deskripsi foto 2">
+                    </div>
+                    <div class="aspect-video w-full overflow-hidden rounded-xl">
+                        <img class="w-full h-full object-cover" src="images/fotoku/foto3.jpeg" alt="Deskripsi foto 3">
+                    </div>
+                    <div class="aspect-video w-full overflow-hidden rounded-xl">
+                        <img class="w-full h-full object-cover" src="images/fotoku/foto4.jpeg" alt="Deskripsi foto 4">
+                    </div>
                 </div>
             </div>
         </section>
     </main>
-    <script src="./js/bgScrollEffect.js"></script>
 
-    <footer class="w-full h-[500px] md:h-[350px] lg:h-[600px] bg-[url('/images/footer/bg-footer.png')] bg-cover bg-center px-4 py-8 lg:px-[90px] lg:py-[88px] lg:border-t-[20px] lg:border-t-[#7A3D21] flex justify-center items-center">
-        <!-- frame -->
-        <div class="flex flex-col sm:w-full h-[440px] md:w-170 lg:h-full lg:w-full bg-[url('images/footer/frame-footer-mobile.png')] md:bg-[url('images/footer/frame-footer-desktop.png')] bg-center bg-contain bg-no-repeat px-6 py-10 lg:px-[20px] items-center justify-center">
-            <div class="flex flex-col md:flex-row lg:flex-row items-center justify-center gap-2 lg:gap-[00px]">
-                <!-- Menu -->
-                <nav class="flex flex-col md:flex-row lg:flex-row items-center lg:items-start gap-3 lg:gap-6">
-                    <a class="text-[#C07E4E] hover:text-[#F9DCB4] text-[1.5rem] lg:text-[32px]" href="#hero">Home</a>
-                    <a class="text-[#C07E4E] hover:text-[#F9DCB4] text-[1.5rem] lg:text-[32px]" href="#aboutme">About Me</a>
-                    <a class="text-[#C07E4E] hover:text-[#F9DCB4] text-[1.5rem] lg:text-[32px]" href="#myskills">My Skills</a>
-                    <a class="text-[#C07E4E] hover:text-[#F9DCB4] text-[1.5rem] lg:text-[32px]" href="#experience">My Experience</a>
-                </nav>
-            </div>
-            
-            <p class="font-times font-bold text-[#f9DCB4] text-[15px] lg:text-[20px] mt-4">
+    <script src="./js/bgScrollEffect.js"></script>
+    <script src="./js/fireflies.js"></script>
+    <script src="./js/fog.js"></script>
+    <script>
+        (() => {
+            const nav = document.querySelector(".site-nav");
+            if (!nav) return;
+
+            let ticking = false;
+            const updateNavbar = () => {
+                if (window.scrollY > 40) {
+                    nav.classList.add("site-nav--scrolled");
+                } else {
+                    nav.classList.remove("site-nav--scrolled");
+                }
+                ticking = false;
+            };
+
+            window.addEventListener("scroll", () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateNavbar);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            updateNavbar();
+        })();
+    </script>
+
+    <footer class="w-full h-[420px] md:h-[320px] lg:h-[460px] bg-[url('/images/footer/bg-footer.png')] bg-cover bg-center px-4 py-8 lg:px-[72px] lg:py-12 lg:border-t-[12px] lg:border-t-[#7A3D21] flex justify-center items-center">
+        <div class="flex flex-col w-full max-w-[340px] md:max-w-[680px] lg:max-w-[920px] h-full bg-[url('images/footer/frame-footer-mobile.png')] md:bg-[url('images/footer/frame-footer-desktop.png')] bg-center bg-contain bg-no-repeat px-6 py-8 items-center justify-center">
+            <nav class="flex flex-col md:flex-row items-center gap-2.5 md:gap-6">
+                <a class="text-[#C07E4E] hover:text-[#F9DCB4] text-[1.15rem] lg:text-[1.5rem] transition" href="#hero">Home</a>
+                <a class="text-[#C07E4E] hover:text-[#F9DCB4] text-[1.15rem] lg:text-[1.5rem] transition" href="#aboutme">About Me</a>
+                <a class="text-[#C07E4E] hover:text-[#F9DCB4] text-[1.15rem] lg:text-[1.5rem] transition" href="#myskills">Experience</a>
+                <a class="text-[#C07E4E] hover:text-[#F9DCB4] text-[1.15rem] lg:text-[1.5rem] transition" href="#experience">Documentation</a>
+            </nav>
+
+            <p class="font-times font-bold text-[#f9DCB4] text-[13px] lg:text-[16px] mt-3">
                 &copy; SIMETRI HMSI ITS
             </p>
         </div>

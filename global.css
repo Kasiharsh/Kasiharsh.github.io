@@ -1,14 +1,76 @@
-@font-face{
+@font-face {
     font-family: 'Zelda';
     src: url('font/zelda.otf') format('opentype');
-    font-weight: 400;
+    font-weight: 350;
     font-style: normal;
 }
 
-.font-zelda{
-    font-family:'Zelda', sans-serif;
+.font-zelda {
+    font-family: 'Zelda', sans-serif;
 }
 
-.font-times{
+.font-times {
     font-family: 'Times New Roman', Times, serif;
+}
+
+/* Transisi halus navbar saat di-scroll */
+.site-nav {
+    background-color: rgba(9, 13, 26, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition:
+        background-color 0.35s ease,
+        backdrop-filter 0.35s ease,
+        -webkit-backdrop-filter 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        height 0.35s ease;
+}
+
+.site-nav.site-nav--scrolled {
+    background-color: rgba(9, 13, 26, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(243, 182, 65, 0.22);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 1024px) {
+    .site-nav.site-nav--scrolled {
+        height: 70px;
+    }
+}
+
+/* Gerakan mengambang pelan */
+@keyframes mengambang {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+section h1,
+#aboutme p,
+#hero .bg-center,
+#hero a,
+#myskills .relative {
+    animation: mengambang 4s ease-in-out infinite;
+}
+
+#myskills .relative h1 {
+    animation: none;
+}
+
+/* Foto: awalnya gelap, terang saat kena kursor atau disentuh */
+#experience img,
+#aboutme img {
+    filter: brightness(0.45);
+    transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+#experience img:hover,
+#experience img:active,
+#aboutme img:hover,
+#aboutme img:active {
+    filter: brightness(1);
+    transform: scale(1.02);
 }
